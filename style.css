@@ -1,0 +1,462 @@
+/* Modern Dark Theme */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%), url('https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+    background-attachment: fixed;
+    background-size: cover;
+    background-blend-mode: overlay;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+#game {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    max-width: 700px;
+    width: 100%;
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+header h1 {
+    color: #ffd700;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+#stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+    margin: 5px;
+    min-width: 150px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.stat:hover {
+    transform: scale(1.05);
+}
+
+.stat i {
+    font-size: 1.5em;
+    color: #4CAF50;
+    margin-right: 10px;
+}
+
+#main-action {
+    margin-bottom: 30px;
+}
+
+#clickButton {
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+    color: white;
+    border: none;
+    padding: 20px 40px;
+    font-size: 1.2em;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+#clickButton::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+#clickButton:hover::before {
+    left: 100%;
+}
+
+#clickButton:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+}
+
+#clickButton:active {
+    transform: scale(0.95);
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4); }
+    50% { box-shadow: 0 4px 25px rgba(255, 107, 107, 0.8); }
+    100% { box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4); }
+}
+
+/* Buy Controls */
+#buy-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    border-radius: 50px;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#buy-controls span {
+    color: #aaa;
+    margin-right: 5px;
+    font-weight: bold;
+}
+
+.buy-amt-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ccc;
+    padding: 5px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.buy-amt-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.buy-amt-btn.active {
+    background: #2196F3;
+    border-color: #2196F3;
+    color: white;
+    box-shadow: 0 0 10px rgba(33, 150, 243, 0.4);
+}
+
+#upgrades h2 {
+    color: #ffd700;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+}
+
+.upgrade {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.upgrade:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.upgrade-icon {
+    font-size: 2em;
+    color: #2196F3;
+    margin-right: 20px;
+    min-width: 50px;
+}
+
+.upgrade-info {
+    flex: 1;
+    text-align: left;
+}
+
+.upgrade-info h3 {
+    margin: 0 0 5px 0;
+    color: #ffffff;
+}
+
+.upgrade-info p {
+    margin: 5px 0;
+    color: #cccccc;
+}
+
+.cost {
+    color: #ff9800 !important;
+    font-weight: bold;
+}
+
+.owned {
+    color: #4CAF50 !important;
+}
+
+.buy-btn {
+    background: linear-gradient(45deg, #2196F3, #21CBF3);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(33, 150, 243, 0.4);
+}
+
+.buy-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(33, 150, 243, 0.6);
+}
+
+.buy-btn:active {
+    transform: scale(0.95);
+}
+
+.buy-btn:disabled {
+    background: #666;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.flash {
+    animation: flash 0.5s ease-in-out;
+}
+
+@keyframes flash {
+    0% { background-color: rgba(255, 255, 255, 0.2); }
+    50% { background-color: rgba(255, 215, 0, 0.5); }
+    100% { background-color: rgba(255, 255, 255, 0.2); }
+}
+
+.locked {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.locked .upgrade-info {
+    filter: blur(1px);
+}
+
+.unlock {
+    color: #ff6b6b !important;
+    font-style: italic;
+}
+
+#prestige {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 20px;
+    border-radius: 15px;
+    margin: 20px 0;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+#prestige h2 {
+    color: #ffd700;
+    margin-bottom: 10px;
+}
+
+#prestige p {
+    margin: 5px 0;
+    color: #cccccc;
+}
+
+.prestige-btn {
+    background: linear-gradient(45deg, #ffd700, #ff8c00);
+    color: #000;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+}
+
+.prestige-btn:hover:not(:disabled) {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+}
+
+.prestige-btn:disabled {
+    background: #666;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+#actions {
+    margin-top: 30px;
+}
+
+.action-btn {
+    background: linear-gradient(45deg, #ff9800, #ff5722);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1em;
+    margin: 0 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 152, 0, 0.4);
+}
+
+.action-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 152, 0, 0.6);
+}
+
+.action-btn:active {
+    transform: scale(0.95);
+}
+
+/* Floating Particles */
+.particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    animation: float 10s infinite linear;
+}
+
+.particle:nth-child(1) { width: 4px; height: 4px; left: 10%; animation-delay: 0s; }
+.particle:nth-child(2) { width: 6px; height: 6px; left: 20%; animation-delay: 2s; }
+.particle:nth-child(3) { width: 3px; height: 3px; left: 30%; animation-delay: 4s; }
+.particle:nth-child(4) { width: 5px; height: 5px; left: 40%; animation-delay: 6s; }
+.particle:nth-child(5) { width: 4px; height: 4px; left: 50%; animation-delay: 8s; }
+.particle:nth-child(6) { width: 7px; height: 7px; left: 60%; animation-delay: 1s; }
+.particle:nth-child(7) { width: 3px; height: 3px; left: 70%; animation-delay: 3s; }
+.particle:nth-child(8) { width: 5px; height: 5px; left: 80%; animation-delay: 5s; }
+.particle:nth-child(9) { width: 4px; height: 4px; left: 90%; animation-delay: 7s; }
+.particle:nth-child(10) { width: 6px; height: 6px; left: 15%; animation-delay: 9s; }
+
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #game {
+        padding: 20px;
+        max-width: 95%;
+    }
+
+    #stats {
+        flex-direction: column;
+        position: static; /* Unstick on mobile if space is tight */
+    }
+
+    .upgrade {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .upgrade-icon {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+
+    .upgrade-info {
+        text-align: center;
+    }
+}
+
+/* Floating Text Animation */
+@keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-50px); }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+/* Sticky Stats */
+#stats {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15, 15, 35, 0.95);
+    padding: 10px 0;
+    margin: -30px -30px 20px -30px; /* Counteract padding of parent */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    /* Add padding back to content inside */
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+/* Upgrade List Container */
+#upgrades {
+    max-height: 600px;
+    overflow-y: auto;
+    padding-right: 10px; /* Space for scrollbar */
+    /* Mask fade at bottom */
+    mask-image: linear-gradient(to bottom, black 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 90%, transparent 100%);
+}
+
+/* Upgrade Icon Colors */
+#miner .upgrade-icon { color: #aaa; }
+#bigMiner .upgrade-icon { color: #FFC107; }
+#superMiner .upgrade-icon { color: #4CAF50; }
+#megaMiner .upgrade-icon { color: #2196F3; }
+#ultraMiner .upgrade-icon { color: #9C27B0; }
+#quantumMiner .upgrade-icon { color: #E91E63; }
+#cosmicDrone .upgrade-icon { color: #00BCD4; }
+#dysonSphere .upgrade-icon { color: #FF9800; }
+#realityEngine .upgrade-icon { color: #f44336; }
+#minerGuild .upgrade-icon { color: #FFD700; }
+#goldenClicks .upgrade-icon { color: #FFEB3B; }
